@@ -34,7 +34,7 @@
     flex-direction: column;
   }
 
-  /* ── 상단: 시계 + 여행 D-day ── */
+  /* ── 상단: 시계 + 오늘의 추천책 ── */
   .top { display: flex; justify-content: space-between; align-items: flex-end; }
   .clockbox { min-width: 0; }
   .time {
@@ -59,20 +59,26 @@
     color: #b6c9e4;
     letter-spacing: 0.01em;
   }
-  .trip {
+  .book {
     text-align: right;
-    padding: 1.4rem 2.2rem 1.4rem 2.6rem;
+    padding: 1.4rem 2.4rem 1.5rem 2.4rem;
     border-radius: 1.8rem;
-    background: linear-gradient(135deg, rgba(127,209,255,0.17), rgba(127,209,255,0.05));
-    border: 1px solid rgba(127,209,255,0.28);
+    background: linear-gradient(135deg, rgba(255,214,127,0.15), rgba(255,214,127,0.04));
+    border: 1px solid rgba(255,214,127,0.30);
     margin-left: 2rem;
+    max-width: 66rem;
   }
-  .trip-label { font-size: 1.6rem; color: #8fd0ff; letter-spacing: 0.06em; font-weight: 600; }
-  .trip-dday {
-    font-size: 5.4rem; font-weight: 800; line-height: 1.05;
-    color: #ffffff; font-variant-numeric: tabular-nums;
+  .book-label { font-size: 1.55rem; color: #ffd98a; letter-spacing: 0.06em; font-weight: 600; }
+  .book-title {
+    font-size: 3.1rem; font-weight: 800; line-height: 1.15;
+    color: #ffffff; margin-top: 0.25rem;
+    max-width: 60rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .trip-sub { font-size: 1.5rem; color: #9fb6d2; margin-top: 0.3rem; }
+  .book-author { font-size: 1.5rem; color: #cbb992; margin-top: 0.25rem; }
+  .book-line {
+    font-size: 1.65rem; color: #ece1c8; margin-top: 0.65rem;
+    max-width: 60rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
 
   /* ── 카드 공통 ── */
   .row { display: flex; flex: 1 1 0; min-height: 0; margin-top: 1.8rem; }
@@ -186,10 +192,11 @@
       <div class="time"><span id="hhmm">--:--</span><span id="ss">00</span></div>
       <div class="date" id="date">날짜를 불러오는 중</div>
     </div>
-    <div class="trip">
-      <div class="trip-label">가고시마 가족여행</div>
-      <div class="trip-dday" id="dday">D--</div>
-      <div class="trip-sub" id="tripsub">2027. 2. 7 ~ 12 · 5박 6일</div>
+    <div class="book">
+      <div class="book-label">오늘의 추천책</div>
+      <div class="book-title" id="book-title">—</div>
+      <div class="book-author" id="book-author"></div>
+      <div class="book-line" id="book-line"></div>
     </div>
   </div>
 
@@ -246,12 +253,27 @@
 var CONFIG = {
   location: { lat: 37.050, lon: 127.045, name: '평택 고덕' },
 
-  trip: {
-    label: '가고시마 가족여행',
-    start: '2027-02-07',
-    end:   '2027-02-12',
-    sub:   '2027. 2. 7 ~ 12 · 5박 6일 · 세 분'
-  },
+  /* 오늘의 추천책 — 하루에 한 권씩 차례대로 바뀜 (목록은 자유롭게 고치세요) */
+  books: [
+    { title: '몰입의 기술', author: '이윤규', line: '집중은 재능이 아니라 방법이에요. 30분도 진하게 앉는 첫 권.' },
+    { title: '공부의 본질', author: '이윤규', line: '외우기 전에 구조부터. 시험 공부의 판을 짜는 책.' },
+    { title: '무조건 합격하는 암기의 기술', author: '이윤규', line: '회독만 늘려도 막혔을 때 — 외우는 법을 바꿔요.' },
+    { title: '일 잘하는 사람의 시간은 다르게 흘러간다', author: '이윤규', line: '교대근무 사이의 시간을 어떻게 쓸지 고민될 때.' },
+    { title: '아주 작은 습관의 힘', author: '제임스 클리어', line: '매일 1%의 차이가 1년 뒤를 바꿔요.' },
+    { title: '해빗', author: '웬디 우드', line: '의지력보다 환경을 바꾸는 쪽이 오래 갑니다.' },
+    { title: '딥 워크', author: '칼 뉴포트', line: '산만함 없이 일하는 시간을 지켜 주는 책.' },
+    { title: '원씽', author: '게리 켈러, 제이 파파산', line: '오늘 가장 중요한 한 가지를 고르게 해요.' },
+    { title: '미움받을 용기', author: '기시미 이치로, 고가 후미타케', line: '남의 시선에서 한 걸음 내려오고 싶은 날.' },
+    { title: '돈의 심리학', author: '모건 하우절', line: '돈 얘기는 숫자보다 마음 얘기일 때가 많아요.' },
+    { title: '부의 추월차선', author: '엠제이 드마코', line: '월급 너머를 그릴 때의 첫 지도.' },
+    { title: '사피엔스', author: '유발 하라리', line: '세상을 큰 그림으로 보는 눈.' },
+    { title: '죽음의 수용소에서', author: '빅터 프랭클', line: '버틸 수 있다는 건 마음의 선택이라는 것.' },
+    { title: '여행의 이유', author: '김영하', line: '가고시마를 앞두고 읽으면 좋은 여행 에세이.' },
+    { title: '7번 읽기 공부법', author: '야마구치 마유', line: '시험은 결국 반복의 설계라는 걸 보여 줘요.' },
+    { title: '일의 격', author: '신수정', line: '일이 나를 성장시키는 순간들.' },
+    { title: '넛지', author: '리처드 탈러, 캐스 선스타인', line: '선택 설계가 생활을 바꾸는 방법.' },
+    { title: '총, 균, 쇠', author: '재레드 다이아몬드', line: '세상이 왜 이렇게 생겼는지 따라가는 책.' }
+  ],
 
   routines: [
     { time: '08:00', label: '아침 브리핑', sub: '가고시마 항공권 · 고덕 동네 소식' },
@@ -302,22 +324,20 @@ function tick() {
   if (mins < 360) document.body.className = 'night';
   else document.body.className = '';
 
-  updateTrip(t);
+  renderBook(t);
   renderRoutines(t);
 }
 
-/* ── 여행 D-day ── */
-function updateTrip(t) {
-  var s = parseLocal(CONFIG.trip.start);
-  var e = parseLocal(CONFIG.trip.end);
-  var d = dayDiff(s, t);
-  var el = $('dday');
-  if (d > 0) el.textContent = 'D-' + d;
-  else if (d === 0) el.textContent = 'D-DAY';
-  else if (dayDiff(e, t) >= 0) el.textContent = '여행 중';
-  else el.textContent = '다녀왔어요';
-  $('tripsub').textContent = CONFIG.trip.sub;
-  document.querySelector('.trip-label').textContent = CONFIG.trip.label;
+/* ── 오늘의 추천책 ── */
+function renderBook(t) {
+  var list = CONFIG.books || [];
+  if (!list.length) return;
+  var start = new Date(t.getFullYear(), 0, 0);
+  var dayNum = Math.floor((t - start) / 86400000);   /* 1월 1일 = 1 */
+  var b = list[dayNum % list.length];
+  $('book-title').textContent = b.title;
+  $('book-author').textContent = b.author ? b.author : '';
+  $('book-line').textContent = b.line || '';
 }
 
 /* ── 오늘의 루틴 ── */
