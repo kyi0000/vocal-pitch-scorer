@@ -29,7 +29,7 @@
 
   .wrap {
     height: 100vh;
-    padding: 2.4rem 3.6rem 1.8rem 3.6rem;
+    padding: 2.2rem 3.6rem 1.6rem 3.6rem;
     display: flex;
     flex-direction: column;
   }
@@ -38,7 +38,7 @@
   .top { display: flex; justify-content: space-between; align-items: flex-end; }
   .clockbox { min-width: 0; }
   .time {
-    font-size: 9.8rem;
+    font-size: 8.6rem;
     font-weight: 800;
     line-height: 0.92;
     letter-spacing: -0.04em;
@@ -46,82 +46,86 @@
     font-variant-numeric: tabular-nums;
   }
   .time #ss {
-    font-size: 3.1rem;
+    font-size: 2.8rem;
     font-weight: 600;
     color: #7fa9d9;
     margin-left: 0.9rem;
     letter-spacing: 0;
   }
   .date {
-    margin-top: 0.6rem;
-    font-size: 2.6rem;
+    margin-top: 0.5rem;
+    font-size: 2.4rem;
     font-weight: 600;
     color: #b6c9e4;
     letter-spacing: 0.01em;
   }
   .book {
     text-align: right;
-    padding: 1.4rem 2.4rem 1.5rem 2.4rem;
+    padding: 1.2rem 2.2rem 1.3rem 2.2rem;
     border-radius: 1.8rem;
     background: linear-gradient(135deg, rgba(255,214,127,0.15), rgba(255,214,127,0.04));
     border: 1px solid rgba(255,214,127,0.30);
     margin-left: 2rem;
     max-width: 66rem;
   }
-  .book-label { font-size: 1.55rem; color: #ffd98a; letter-spacing: 0.06em; font-weight: 600; }
+  .book-label { font-size: 1.45rem; color: #ffd98a; letter-spacing: 0.06em; font-weight: 600; }
   .book-title {
-    font-size: 3.1rem; font-weight: 800; line-height: 1.15;
-    color: #ffffff; margin-top: 0.25rem;
+    font-size: 2.8rem; font-weight: 800; line-height: 1.15;
+    color: #ffffff; margin-top: 0.2rem;
     max-width: 60rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .book-author { font-size: 1.5rem; color: #cbb992; margin-top: 0.25rem; }
+  .book-author { font-size: 1.4rem; color: #cbb992; margin-top: 0.2rem; }
   .book-line {
-    font-size: 1.65rem; color: #ece1c8; margin-top: 0.65rem;
+    font-size: 1.5rem; color: #ece1c8; margin-top: 0.5rem;
     max-width: 60rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
   /* ── 카드 공통 ── */
-  .row { display: flex; flex: 1 1 0; min-height: 0; margin-top: 1.8rem; }
+  .row { display: flex; flex: 1 1 0; min-height: 0; margin-top: 1.6rem; }
   .card {
-    padding: 1.9rem 2.6rem 1.9rem 2.6rem;
+    padding: 1.7rem 2.4rem 1.7rem 2.4rem;
     border-radius: 1.8rem;
     background: rgba(255,255,255,0.055);
     border: 1px solid rgba(255,255,255,0.09);
     display: flex; flex-direction: column; min-width: 0; min-height: 0;
     overflow: hidden;
   }
-  .weather { flex: 1.3; }
-  .routine { flex: 0.7; margin-left: 2.2rem; }
-  .events  { flex: 1.3; }
-  .family  { flex: 0.7; margin-left: 2.2rem; }
+  .weather { flex: 1.05; }
+  .routine { flex: 0.72; margin-left: 2rem; }
+  .quote   { flex: 0.62; margin-left: 2rem; }
+  .events  { flex: 0.95; }
+  .lang    { flex: 0.9; margin-left: 2rem; }
+  .family  { flex: 0.62; margin-left: 2rem; }
 
   .card-title {
-    font-size: 1.7rem; font-weight: 600;
+    font-size: 1.55rem; font-weight: 600;
     color: #8fb6e0; letter-spacing: 0.09em;
-    margin-bottom: 0.7rem;
+    margin-bottom: 0.5rem;
   }
 
   /* ── 날씨 ── */
   .w-main { display: flex; align-items: center; flex: 1 1 auto; min-height: 0; }
-  .w-icon { font-size: 6.2rem; line-height: 1; margin-right: 1.8rem; }
-  .w-temp { font-size: 7.8rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
-  .w-temp .deg { font-size: 3.8rem; font-weight: 600; vertical-align: top; color: #b6c9e4; margin-left: 0.2rem; }
-  .w-side { margin-left: 2.2rem; }
-  .w-desc { font-size: 2.4rem; font-weight: 700; color: #f2f7ff; }
-  .w-feel { font-size: 1.6rem; color: #93a9c6; margin-top: 0.4rem; }
-  .w-row { display: flex; flex-wrap: wrap; margin-top: 0.8rem; }
+  .w-icon { font-size: 5.6rem; line-height: 1; margin-right: 1.6rem; }
+  .w-temp { font-size: 6.8rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+  .w-temp .deg { font-size: 3.2rem; font-weight: 600; vertical-align: top; color: #b6c9e4; margin-left: 0.2rem; }
+  .w-side { margin-left: 1.8rem; }
+  .w-desc { font-size: 2.1rem; font-weight: 700; color: #f2f7ff; }
+  .w-feel { font-size: 1.45rem; color: #93a9c6; margin-top: 0.3rem; }
+  .w-row { display: flex; flex-wrap: wrap; margin-top: 0.3rem; }
   .w-chip {
-    font-size: 1.7rem; color: #c8d8ee;
+    font-size: 1.5rem; color: #c8d8ee;
     background: rgba(255,255,255,0.08);
     border-radius: 999px;
-    padding: 0.45rem 1.2rem;
-    margin: 0 0.9rem 0.6rem 0;
+    padding: 0.35rem 1rem;
+    margin: 0 0.7rem 0.45rem 0;
   }
   .w-chip b { color: #ffffff; font-weight: 700; }
-  .w-air { display: flex; margin-top: 0.2rem; }
+  .w-forecast { display: flex; margin-top: 0.1rem; }
+  .fc-item { font-size: 1.6rem; color: #c8d8ee; margin-right: 2rem; white-space: nowrap; }
+  .w-air { display: flex; margin-top: 0.25rem; }
   .air-item {
-    font-size: 1.7rem; color: #a9bdd8;
-    margin-right: 2.2rem;
+    font-size: 1.55rem; color: #a9bdd8;
+    margin-right: 2rem;
   }
   .air-item small { font-size: 0.85em; }
   .air-item b { font-weight: 700; margin-left: 0.5rem; }
@@ -130,57 +134,93 @@
   /* ── 오늘의 루틴 ── */
   .rt-item {
     display: flex; align-items: center;
-    padding: 0.95rem 0;
+    padding: 0.8rem 0;
     border-top: 1px solid rgba(255,255,255,0.07);
   }
   .rt-item:first-child { border-top: none; }
-  .rt-time { font-size: 2.4rem; font-weight: 800; width: 7rem; flex: none; color: #eaf2ff; font-variant-numeric: tabular-nums; }
+  .rt-time { font-size: 2.1rem; font-weight: 800; width: 5.8rem; flex: none; color: #eaf2ff; font-variant-numeric: tabular-nums; }
   .rt-body { min-width: 0; }
-  .rt-label { font-size: 1.85rem; font-weight: 700; color: #f2f7ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .rt-sub { font-size: 1.35rem; color: #8fa6c4; margin-top: 0.25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .rt-state { margin-left: auto; padding-left: 1rem; font-size: 1.6rem; font-weight: 600; color: #8fd0ff; white-space: nowrap; flex: none; }
+  .rt-label { font-size: 1.65rem; font-weight: 700; color: #f2f7ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rt-sub { font-size: 1.25rem; color: #8fa6c4; margin-top: 0.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rt-state { margin-left: auto; padding-left: 0.8rem; font-size: 1.45rem; font-weight: 600; color: #8fd0ff; white-space: nowrap; flex: none; }
   .rt-item.done { opacity: 0.42; }
   .rt-item.done .rt-state { color: #6fe3a1; }
   .rt-item.next .rt-state {
     background: rgba(127,209,255,0.16);
     border: 1px solid rgba(127,209,255,0.35);
     border-radius: 999px;
-    padding: 0.45rem 1.1rem;
+    padding: 0.35rem 0.9rem;
   }
+
+  /* ── 오늘의 한 문장 ── */
+  .quote-text {
+    flex: 1 1 auto; display: flex; align-items: center;
+    font-size: 1.85rem; font-weight: 600; line-height: 1.5; color: #f2f7ff;
+    word-break: keep-all;
+  }
+  .quote-by { font-size: 1.3rem; color: #8fa6c4; text-align: right; }
 
   /* ── 다가오는 일정 ── */
   .ev-list { list-style: none; margin: 0; padding: 0; flex: 1 1 auto; overflow: hidden; }
   .ev-list li {
     display: flex; align-items: center;
-    padding: 0.8rem 0;
+    padding: 0.7rem 0;
     border-top: 1px solid rgba(255,255,255,0.07);
   }
   .ev-list li:first-child { border-top: none; }
-  .ev-when { font-size: 1.75rem; color: #9fb5d0; width: 13.5rem; flex: none; font-variant-numeric: tabular-nums; }
-  .ev-label { font-size: 1.95rem; font-weight: 600; color: #f2f7ff; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ev-when { font-size: 1.55rem; color: #9fb5d0; width: 12rem; flex: none; font-variant-numeric: tabular-nums; }
+  .ev-label { font-size: 1.75rem; font-weight: 600; color: #f2f7ff; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ev-dd {
-    margin-left: auto; padding-left: 1rem; flex: none;
-    font-size: 1.55rem; font-weight: 700; color: #9adfff;
+    margin-left: auto; padding-left: 0.8rem; flex: none;
+    font-size: 1.4rem; font-weight: 700; color: #9adfff;
     background: rgba(127,209,255,0.16);
-    border-radius: 0.8rem; padding: 0.35rem 1rem;
+    border-radius: 0.8rem; padding: 0.3rem 0.9rem;
   }
   .empty {
     flex: 1 1 auto; display: flex; align-items: center;
-    font-size: 1.8rem; color: #7f92ad; line-height: 1.5;
+    font-size: 1.7rem; color: #7f92ad; line-height: 1.5;
   }
 
-  /* ── 가족 일정 ── */
-  .fam-note { font-size: 1.4rem; color: #7f92ad; margin-top: 0.9rem; line-height: 1.5; }
-  .fam-item { padding: 0.9rem 0; border-top: 1px solid rgba(255,255,255,0.07); }
-  .fam-item:first-child { border-top: none; }
-  .fam-when { font-size: 1.6rem; color: #8fd0ff; font-weight: 600; }
-  .fam-text { font-size: 1.8rem; font-weight: 600; color: #f2f7ff; }
+  /* ── 오늘의 영어 · 일본어 ── */
+  .lang-row { display: flex; align-items: flex-start; padding: 0.5rem 0; }
+  .lang-row + .lang-row { border-top: 1px solid rgba(255,255,255,0.07); margin-top: 0.2rem; padding-top: 0.7rem; }
+  .lang-tag {
+    flex: none; width: 3.4rem; height: 2.3rem; line-height: 2.3rem;
+    text-align: center; border-radius: 0.6rem;
+    font-size: 1.2rem; font-weight: 800; color: #0b1428;
+    margin-right: 1rem; margin-top: 0.25rem;
+  }
+  .lang-tag.en { background: #8fd0ff; }
+  .lang-tag.jp { background: #ffb7c5; }
+  .lang-body { min-width: 0; }
+  .lang-text { font-size: 1.85rem; font-weight: 700; color: #f2f7ff; line-height: 1.3; }
+  .lang-text.jp-text { font-family: 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', 'Malgun Gothic', sans-serif; }
+  .lang-ko { font-size: 1.35rem; color: #93a9c6; margin-top: 0.15rem; }
 
-  /* ── 풋터 ── */
+  /* ── 가족 일정 ── */
+  .fam-note { font-size: 1.3rem; color: #7f92ad; margin-top: 0.7rem; line-height: 1.5; word-break: keep-all; }
+  .fam-item { padding: 0.8rem 0; border-top: 1px solid rgba(255,255,255,0.07); }
+  .fam-item:first-child { border-top: none; }
+  .fam-when { font-size: 1.45rem; color: #8fd0ff; font-weight: 600; }
+  .fam-text { font-size: 1.7rem; font-weight: 600; color: #f2f7ff; }
+
+  /* ── 고덕 소식 + 풋터 ── */
+  .news {
+    display: flex; align-items: center;
+    margin-top: 1.2rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 1rem;
+    padding: 0.55rem 1.3rem;
+    font-size: 1.5rem; color: #c8d8ee;
+    white-space: nowrap; overflow: hidden;
+  }
+  .news-tag { color: #8fd0ff; font-weight: 700; margin-right: 1.1rem; flex: none; }
+  .news-text { overflow: hidden; text-overflow: ellipsis; }
   .foot {
     display: flex; justify-content: space-between; align-items: center;
-    margin-top: 1.2rem;
-    font-size: 1.25rem; color: #63799a;
+    margin-top: 0.9rem;
+    font-size: 1.1rem; color: #63799a;
   }
 </style>
 </head>
@@ -216,6 +256,7 @@
         <div class="w-chip">최저 <b id="w-min">--</b>°</div>
         <div class="w-chip">오늘 강수 <b id="w-pop">--</b>%</div>
       </div>
+      <div class="w-forecast" id="w-forecast"></div>
       <div class="w-air">
         <div class="air-item">미세먼지 <b id="pm10">--</b></div>
         <div class="air-item">초미세먼지 <b id="pm25">--</b></div>
@@ -226,6 +267,12 @@
       <div class="card-title">오늘의 루틴</div>
       <div id="routines"></div>
     </div>
+
+    <div class="card quote">
+      <div class="card-title">오늘의 한 문장</div>
+      <div class="quote-text" id="line-text"></div>
+      <div class="quote-by">— 하루</div>
+    </div>
   </div>
 
   <div class="row">
@@ -234,10 +281,33 @@
       <ul class="ev-list" id="events"></ul>
     </div>
 
+    <div class="card lang">
+      <div class="card-title">오늘의 영어 · 일본어</div>
+      <div class="lang-row">
+        <div class="lang-tag en">EN</div>
+        <div class="lang-body">
+          <div class="lang-text" id="en-text">—</div>
+          <div class="lang-ko" id="en-ko"></div>
+        </div>
+      </div>
+      <div class="lang-row">
+        <div class="lang-tag jp">JP</div>
+        <div class="lang-body">
+          <div class="lang-text jp-text" id="jp-text">—</div>
+          <div class="lang-ko" id="jp-ko"></div>
+        </div>
+      </div>
+    </div>
+
     <div class="card family">
       <div class="card-title">가족 일정</div>
       <div id="family"></div>
     </div>
+  </div>
+
+  <div class="news">
+    <span class="news-tag">📰 고덕 아침 소식</span>
+    <span class="news-text" id="news-text"></span>
   </div>
 
   <div class="foot">
@@ -252,6 +322,9 @@
    ============================================================ */
 var CONFIG = {
   location: { lat: 37.050, lon: 127.045, name: '평택 고덕' },
+
+  /* 고덕 아침 소식 한 줄 — 하루에 한 번 갱신 */
+  news: '리본한방병원 개원 · 뉴블랙PC카페 고덕시청점 PC방 인가 · 고덕동 교습소 3곳 폐업',
 
   /* 오늘의 추천책 — 하루에 한 권씩 차례대로 바뀜 (목록은 자유롭게 고치세요) */
   books: [
@@ -273,6 +346,50 @@ var CONFIG = {
     { title: '일의 격', author: '신수정', line: '일이 나를 성장시키는 순간들.' },
     { title: '넛지', author: '리처드 탈러, 캐스 선스타인', line: '선택 설계가 생활을 바꾸는 방법.' },
     { title: '총, 균, 쇠', author: '재레드 다이아몬드', line: '세상이 왜 이렇게 생겼는지 따라가는 책.' }
+  ],
+
+  /* 오늘의 영어·일본어 한 문장 — 하루에 한 쌍씩 바뀜 */
+  phrases: [
+    { en: 'Did you sleep well?', ko: '잘 주무셨어요?', jp: 'おはようございます。', jpKo: '안녕하세요 (아침 인사)' },
+    { en: 'How was your day?', ko: '오늘 하루 어땠어요?', jp: 'はじめまして。キムです。', jpKo: '처음 뵙겠습니다. 김입니다.' },
+    { en: "I'm off today.", ko: '오늘은 쉬는 날이에요.', jp: 'チェックインをお願いします。', jpKo: '체크인 부탁드립니다.' },
+    { en: 'I work the night shift.', ko: '저는 야간 근무를 해요.', jp: 'すみません、メニューをください。', jpKo: '저기요, 메뉴 주세요.' },
+    { en: 'Could you say that again?', ko: '다시 한번 말해 주시겠어요?', jp: 'いくらですか。', jpKo: '얼마예요?' },
+    { en: 'Let me think for a second.', ko: '잠깐 생각해 볼게요.', jp: 'ありがとうございます。', jpKo: '감사합니다.' },
+    { en: "I'd like a cup of coffee, please.", ko: '커피 한 잔 주세요.', jp: '駅はどこですか。', jpKo: '역이 어디예요?' },
+    { en: 'Where is the restroom?', ko: '화장실이 어디예요?', jp: 'おすすめは何ですか。', jpKo: '추천은 뭐예요?' },
+    { en: 'Nice to meet you.', ko: '만나서 반가워요.', jp: '水をください。', jpKo: '물 주세요.' },
+    { en: 'See you tomorrow.', ko: '내일 봐요.', jp: 'カードでお願いします。', jpKo: '카드로 할게요.' },
+    { en: "I'm a little tired today.", ko: '오늘은 좀 피곤해요.', jp: '英語を話せますか。', jpKo: '영어 할 수 있어요?' },
+    { en: 'What do you do on weekends?', ko: '주말에 뭐 하세요?', jp: 'おいしいです！', jpKo: '맛있어요!' },
+    { en: 'Can I get the check, please?', ko: '계산서 주세요.', jp: 'トイレはどこですか。', jpKo: '화장실이 어디예요?' },
+    { en: "It's colder than yesterday.", ko: '어제보다 추워요.', jp: 'また来ます。', jpKo: '또 올게요.' },
+    { en: "I'm learning English.", ko: '저는 영어를 배우고 있어요.', jp: 'お会計お願いします。', jpKo: '계산해 주세요.' },
+    { en: 'Take care.', ko: '몸 조심하세요.', jp: '車を借りたいです。', jpKo: '차를 빌리고 싶어요.' },
+    { en: 'Could you help me?', ko: '도와주실 수 있어요?', jp: 'ゆっくりお願いします。', jpKo: '천천히 부탁드립니다.' },
+    { en: 'Congratulations!', ko: '축하해요!', jp: 'さようなら。', jpKo: '안녕히 가세요.' }
+  ],
+
+  /* 오늘의 한 문장 — 하루에 한 줄씩 바뀜 */
+  lines: [
+    '천천히 가는 것이 가장 빠르다 — 오늘 하나만 제대로 마무리해요.',
+    '외우기 전에 구조부터. 지금 읽는 그 한 쪽이 시험장에서 돌아옵니다.',
+    '의지력은 비 오는 날엔 약해져도 괜찮아요. 자리를 비워 두면 내일 다시 앉게 됩니다.',
+    '할 수 있다고 믿는 사람은 이미 반쯤 시작한 거예요.',
+    '교대근무의 하루는 짧아도, 30분은 진하게 쓸 수 있어요.',
+    '어제보다 한 페이지만 더. 그게 이번 달의 승부예요.',
+    '합격은 커다란 결심보다 일상의 작은 반복으로 옵니다.',
+    '잘 쉬는 것도 공부의 일부예요. 오늘은 일찍 자요.',
+    '질문하는 사람이 가장 빨리 배웁니다.',
+    '시작이 반이라기보다, 시작만이 유일한 길이에요.',
+    '뜨거운 눈물 한 번은 내일의 집중력을 위해 쓰는 거예요.',
+    '작은 습관이 쌓여 사람을 바꿉니다.',
+    '오늘의 한 줄을 읽었다면, 오늘은 이미 이겼어요.',
+    '머리로 이해한 것은 손으로 써야 남습니다.',
+    '포기하고 싶은 날에 꺼내는 책 한 권이면 충분해요.',
+    '일의 속도보다 방향이 먼저예요. 오늘 방향을 점검해요.',
+    '내일의 나를 위해 지금 5분만 더.',
+    '아이에게 보여 주는 공부 자세가 가장 좋은 교과서예요.'
   ],
 
   routines: [
@@ -302,6 +419,13 @@ function dayDiff(a, b) {
   var db = new Date(b.getFullYear(), b.getMonth(), b.getDate());
   return Math.round((da - db) / 86400000);
 }
+function dayNumber(t) {
+  var start = new Date(t.getFullYear(), 0, 0);
+  return Math.floor((t - start) / 86400000);   /* 1월 1일 = 1 */
+}
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
 
 function resize() {
   var k = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
@@ -325,6 +449,8 @@ function tick() {
   else document.body.className = '';
 
   renderBook(t);
+  renderPhrases(t);
+  renderLine(t);
   renderRoutines(t);
 }
 
@@ -332,12 +458,33 @@ function tick() {
 function renderBook(t) {
   var list = CONFIG.books || [];
   if (!list.length) return;
-  var start = new Date(t.getFullYear(), 0, 0);
-  var dayNum = Math.floor((t - start) / 86400000);   /* 1월 1일 = 1 */
-  var b = list[dayNum % list.length];
+  var b = list[dayNumber(t) % list.length];
   $('book-title').textContent = b.title;
   $('book-author').textContent = b.author ? b.author : '';
   $('book-line').textContent = b.line || '';
+}
+
+/* ── 오늘의 영어·일본어 한 문장 ── */
+function renderPhrases(t) {
+  var list = CONFIG.phrases || [];
+  if (!list.length) return;
+  var p = list[dayNumber(t) % list.length];
+  $('en-text').textContent = p.en;
+  $('en-ko').textContent = p.ko;
+  $('jp-text').textContent = p.jp;
+  $('jp-ko').textContent = p.jpKo;
+}
+
+/* ── 오늘의 한 문장 ── */
+function renderLine(t) {
+  var list = CONFIG.lines || [];
+  if (!list.length) return;
+  $('line-text').textContent = list[dayNumber(t) % list.length];
+}
+
+/* ── 고덕 아침 소식 한 줄 ── */
+function renderNews() {
+  $('news-text').textContent = CONFIG.news || '오늘은 새 소식이 없어요.';
 }
 
 /* ── 오늘의 루틴 ── */
@@ -381,7 +528,7 @@ function renderEvents(t) {
     if (d.getTime() >= t.getTime()) items.push({ d: d, label: ev.label });
   }
   items.sort(function (a, b) { return a.d - b.d; });
-  items = items.slice(0, 3);
+  items = items.slice(0, 4);
 
   if (!items.length) {
     box.innerHTML = '<li><div class="empty">예정된 일정이 없어요</div></li>';
@@ -405,7 +552,7 @@ function renderFamily() {
   var box = $('family');
   if (!CONFIG.family || !CONFIG.family.length) {
     box.innerHTML = '<div class="empty">아직 적어 둔 가족 일정이 없어요</div>' +
-      '<div class="fam-note">구글 캘린더를 연결하면 생일·병원·학교 일정이<br>여기에 자동으로 채워져요.</div>';
+      '<div class="fam-note">구글 캘린더를 연결하면 생일·병원·학교 일정이 여기에 자동으로 채워져요.</div>';
     return;
   }
   var html = '';
@@ -416,10 +563,6 @@ function renderFamily() {
     html += '<div class="fam-item"><div class="fam-when">' + when + '</div><div class="fam-text">' + esc(f.text) + '</div></div>';
   }
   box.innerHTML = html;
-}
-
-function esc(s) {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 /* ── 날씨 ── */
@@ -450,7 +593,7 @@ function fetchWeather() {
   var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
     '&current=temperature_2m,apparent_temperature,weather_code' +
     '&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code' +
-    '&timezone=Asia%2FSeoul&forecast_days=1';
+    '&timezone=Asia%2FSeoul&forecast_days=3';
   fetch(url).then(function (r) { return r.json(); }).then(function (d) {
     if (!d || !d.current) throw new Error('no data');
     var c = d.current, dy = d.daily;
@@ -462,6 +605,16 @@ function fetchWeather() {
     $('w-max').textContent = Math.round(dy.temperature_2m_max[0]);
     $('w-min').textContent = Math.round(dy.temperature_2m_min[0]);
     $('w-pop').textContent = (dy.precipitation_probability_max[0] == null ? '-' : dy.precipitation_probability_max[0]);
+
+    /* 내일 · 모레 예보 */
+    var fc = '';
+    for (var i = 1; i < 3; i++) {
+      var inf2 = wInfo(dy.weather_code[i]);
+      fc += '<div class="fc-item">' + (i === 1 ? '내일' : '모레') + ' ' + inf2[1] + ' ' +
+        Math.round(dy.temperature_2m_max[i]) + '° / ' + Math.round(dy.temperature_2m_min[i]) + '°</div>';
+    }
+    $('w-forecast').innerHTML = fc;
+
     stampUpdate();
   }).catch(function () {
     $('w-desc').textContent = '날씨를 불러오지 못했어요';
@@ -503,6 +656,7 @@ function stampUpdate() {
 /* ── 시작 ── */
 tick();
 setInterval(tick, 1000);
+renderNews();
 renderEvents(new Date());
 renderFamily();
 fetchWeather();
