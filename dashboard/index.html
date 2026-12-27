@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>우리 집 거실 대시보드</title>
+<style>
+  * { box-sizing: border-box; }
+  html { font-size: 16px; }
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    color: #eaf2ff;
+    font-family: 'SamsungOne', 'SamsungOneKorean', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    background: radial-gradient(1200px 800px at 80% -10%, #17305c 0%, rgba(23,48,92,0) 60%),
+                radial-gradient(1000px 700px at -10% 110%, #123a3a 0%, rgba(18,58,58,0) 60%),
+                linear-gradient(160deg, #0a1020 0%, #0e1730 55%, #0b1428 100%);
+    -webkit-font-smoothing: antialiased;
+  }
+  #veil {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: #000; opacity: 0; pointer-events: none;
+    transition: opacity 2.5s ease;
+    z-index: 50;
+  }
+  body.night #veil { opacity: 1; }
+
+  .wrap {
+    height: 100vh;
+    padding: 3.2rem 4.2rem 2.2rem 4.2rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── 상단: 시계 + 여행 D-day ── */
+  .top { display: flex; justify-content: space-between; align-items: flex-end; }
+  .clockbox { min-width: 0; }
+  .time {
+    font-size: 11.5rem;
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+  }
+  .time #ss {
+    font-size: 3.6rem;
+    font-weight: 600;
+    color: #7fa9d9;
+    margin-left: 0.9rem;
+    letter-spacing: 0;
+  }
+  .date {
+    margin-top: 0.9rem;
+    font-size: 3.1rem;
+    font-weight: 600;
+    color: #b6c9e4;
+    letter-spacing: 0.01em;
+  }
+  .trip {
+    text-align: right;
+    padding: 1.8rem 2.6rem 1.8rem 3rem;
+    border-radius: 1.8rem;
+    background: linear-gradient(135deg, rgba(127,209,255,0.17), rgba(127,209,255,0.05));
+    border: 1px solid rgba(127,209,255,0.28);
+    margin-left: 2rem;
+  }
+  .trip-label { font-size: 1.8rem; color: #8fd0ff; letter-spacing: 0.06em; font-weight: 600; }
+  .trip-dday {
+    font-size: 6.6rem; font-weight: 800; line-height: 1.05;
+    color: #ffffff; font-variant-numeric: tabular-nums;
+  }
+  .trip-sub { font-size: 1.7rem; color: #9fb6d2; margin-top: 0.3rem; }
+
+  /* ── 카드 공통 ── */
+  .row { display: flex; flex: 1 1 0; min-height: 0; margin-top: 2.2rem; }
+  .card {
+    padding: 2.1rem 2.8rem 2.2rem 2.8rem;
+    border-radius: 1.8rem;
+    background: rgba(255,255,255,0.055);
+    border: 1px solid rgba(255,255,255,0.09);
+    display: flex; flex-direction: column; min-width: 0; min-height: 0;
+    overflow: hidden;
+  }
+  .weather { flex: 1.3; }
+  .routine { flex: 0.7; margin-left: 2.2rem; }
+  .events  { flex: 1.3; }
+  .family  { flex: 0.7; margin-left: 2.2rem; }
+
+  .card-title {
+    font-size: 1.8rem; font-weight: 600;
+    color: #8fb6e0; letter-spacing: 0.09em;
+    margin-bottom: 1rem;
+  }
+
+  /* ── 날씨 ── */
+  .w-main { display: flex; align-items: center; flex: 1 1 auto; min-height: 0; }
+  .w-icon { font-size: 7.6rem; line-height: 1; margin-right: 1.8rem; }
+  .w-temp { font-size: 9.4rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+  .w-temp .deg { font-size: 4.4rem; font-weight: 600; vertical-align: top; color: #b6c9e4; margin-left: 0.2rem; }
+  .w-side { margin-left: 2.2rem; }
+  .w-desc { font-size: 3rem; font-weight: 700; color: #f2f7ff; }
+  .w-feel { font-size: 1.9rem; color: #93a9c6; margin-top: 0.4rem; }
+  .w-row { display: flex; flex-wrap: wrap; margin-top: 0.8rem; }
+  .w-chip {
+    font-size: 2rem; color: #c8d8ee;
+    background: rgba(255,255,255,0.08);
+    border-radius: 999px;
+    padding: 0.6rem 1.5rem;
+    margin: 0 1rem 0.8rem 0;
+  }
+  .w-chip b { color: #ffffff; font-weight: 700; }
+  .w-air { display: flex; margin-top: 0.2rem; }
+  .air-item {
+    font-size: 1.9rem; color: #a9bdd8;
+    margin-right: 2.4rem;
+  }
+  .air-item b { font-weight: 700; margin-left: 0.5rem; }
+  .good { color: #6fe3a1; } .soso { color: #8fd0ff; } .bad { color: #ffb14e; } .verybad { color: #ff6b6b; }
+
+  /* ── 오늘의 루틴 ── */
+  .rt-item {
+    display: flex; align-items: center;
+    padding: 1.25rem 0;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+  .rt-item:first-child { border-top: none; }
+  .rt-time { font-size: 2.8rem; font-weight: 800; width: 7rem; flex: none; color: #eaf2ff; font-variant-numeric: tabular-nums; }
+  .rt-body { min-width: 0; }
+  .rt-label { font-size: 2.1rem; font-weight: 700; color: #f2f7ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rt-sub { font-size: 1.5rem; color: #8fa6c4; margin-top: 0.25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rt-state { margin-left: auto; padding-left: 1rem; font-size: 1.8rem; font-weight: 600; color: #8fd0ff; white-space: nowrap; flex: none; }
+  .rt-item.done { opacity: 0.42; }
+  .rt-item.done .rt-state { color: #6fe3a1; }
+  .rt-item.next .rt-state {
+    background: rgba(127,209,255,0.16);
+    border: 1px solid rgba(127,209,255,0.35);
+    border-radius: 999px;
+    padding: 0.45rem 1.1rem;
+  }
+
+  /* ── 다가오는 일정 ── */
+  .ev-list { list-style: none; margin: 0; padding: 0; flex: 1 1 auto; overflow: hidden; }
+  .ev-list li {
+    display: flex; align-items: center;
+    padding: 1.05rem 0;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+  .ev-list li:first-child { border-top: none; }
+  .ev-when { font-size: 1.9rem; color: #9fb5d0; width: 15rem; flex: none; font-variant-numeric: tabular-nums; }
+  .ev-label { font-size: 2.15rem; font-weight: 600; color: #f2f7ff; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ev-dd {
+    margin-left: auto; padding-left: 1rem; flex: none;
+    font-size: 1.7rem; font-weight: 700; color: #9adfff;
+    background: rgba(127,209,255,0.16);
+    border-radius: 0.8rem; padding: 0.35rem 1rem;
+  }
+  .empty {
+    flex: 1 1 auto; display: flex; align-items: center;
+    font-size: 2rem; color: #7f92ad; line-height: 1.5;
+  }
+
+  /* ── 가족 일정 ── */
+  .fam-note { font-size: 1.55rem; color: #7f92ad; margin-top: 0.9rem; line-height: 1.5; }
+  .fam-item { padding: 0.9rem 0; border-top: 1px solid rgba(255,255,255,0.07); }
+  .fam-item:first-child { border-top: none; }
+  .fam-when { font-size: 1.6rem; color: #8fd0ff; font-weight: 600; }
+  .fam-text { font-size: 2rem; font-weight: 600; color: #f2f7ff; }
+
+  /* ── 풋터 ── */
+  .foot {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 1.5rem;
+    font-size: 1.35rem; color: #63799a;
+  }
+</style>
+</head>
+<body>
+<div id="veil"></div>
+<div class="wrap">
+  <div class="top">
+    <div class="clockbox">
+      <div class="time"><span id="hhmm">--:--</span><span id="ss">00</span></div>
+      <div class="date" id="date">날짜를 불러오는 중</div>
+    </div>
+    <div class="trip">
+      <div class="trip-label">가고시마 가족여행</div>
+      <div class="trip-dday" id="dday">D--</div>
+      <div class="trip-sub" id="tripsub">2027. 2. 7 ~ 12 · 5박 6일</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="card weather">
+      <div class="card-title">평택 고덕 날씨</div>
+      <div class="w-main">
+        <div class="w-icon" id="w-icon">🌥️</div>
+        <div class="w-temp"><span id="w-temp">--</span><span class="deg">°</span></div>
+        <div class="w-side">
+          <div class="w-desc" id="w-desc">불러오는 중</div>
+          <div class="w-feel" id="w-feel"></div>
+        </div>
+      </div>
+      <div class="w-row">
+        <div class="w-chip">최고 <b id="w-max">--</b>°</div>
+        <div class="w-chip">최저 <b id="w-min">--</b>°</div>
+        <div class="w-chip">오늘 강수 <b id="w-pop">--</b>%</div>
+      </div>
+      <div class="w-air">
+        <div class="air-item">미세먼지 <b id="pm10">--</b></div>
+        <div class="air-item">초미세먼지 <b id="pm25">--</b></div>
+      </div>
+    </div>
+
+    <div class="card routine">
+      <div class="card-title">오늘의 루틴</div>
+      <div id="routines"></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="card events">
+      <div class="card-title">다가오는 일정</div>
+      <ul class="ev-list" id="events"></ul>
+    </div>
+
+    <div class="card family">
+      <div class="card-title">가족 일정</div>
+      <div id="family"></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>날씨 · 대기질 Open-Meteo · 10분마다 자동 갱신 · 자정~06:00은 화면 보호로 어둡게</span>
+    <span id="updated">업데이트 —</span>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   가족 대시보드 설정 — 여기만 고치면 내용이 바뀝니다.
+   ============================================================ */
+var CONFIG = {
+  location: { lat: 37.050, lon: 127.045, name: '평택 고덕' },
+
+  trip: {
+    label: '가고시마 가족여행',
+    start: '2027-02-07',
+    end:   '2027-02-12',
+    sub:   '2027. 2. 7 ~ 12 · 5박 6일 · 세 분'
+  },
+
+  routines: [
+    { time: '08:00', label: '아침 브리핑', sub: '가고시마 항공권 · 고덕 동네 소식' },
+    { time: '21:00', label: '전화영어 · 일본어', sub: '영어 Day · 일본어 Day' }
+  ],
+
+  events: [
+    { at: '2026-12-28T09:00', label: '오썸홍보관 겨울방학 환경교육 예약 오픈' },
+    { at: '2026-12-28T16:00', label: '평택아트센터 마당놀이 예매 오픈' },
+    { at: '2026-12-29T10:00', label: '안중도서관 겨울 독서교실 접수 오픈' }
+  ],
+
+  family: []   /* 예: { at: '2026-12-30', text: '할머니 생신' } */
+};
+
+/* ============================================================ */
+
+function $(id) { return document.getElementById(id); }
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function parseLocal(s) {
+  var p = s.split(/[-T:]/);
+  return new Date(+p[0], +p[1] - 1, +p[2], +(p[3] || 0), +(p[4] || 0));
+}
+function dayDiff(a, b) {
+  var da = new Date(a.getFullYear(), a.getMonth(), a.getDate());
+  var db = new Date(b.getFullYear(), b.getMonth(), b.getDate());
+  return Math.round((da - db) / 86400000);
+}
+
+function resize() {
+  document.documentElement.style.fontSize = (window.innerWidth / 1920 * 16) + 'px';
+}
+window.addEventListener('resize', resize);
+resize();
+
+/* ── 시계 ── */
+var DAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+function tick() {
+  var t = new Date();
+  $('hhmm').textContent = pad2(t.getHours()) + ':' + pad2(t.getMinutes());
+  $('ss').textContent = pad2(t.getSeconds());
+  $('date').textContent = t.getFullYear() + '년 ' + (t.getMonth() + 1) + '월 ' + t.getDate() + '일 ' + DAYS[t.getDay()] + '요일';
+
+  /* 자정 ~ 06:00 화면 보호 */
+  var mins = t.getHours() * 60 + t.getMinutes();
+  if (mins < 360) document.body.className = 'night';
+  else document.body.className = '';
+
+  updateTrip(t);
+  renderRoutines(t);
+}
+
+/* ── 여행 D-day ── */
+function updateTrip(t) {
+  var s = parseLocal(CONFIG.trip.start);
+  var e = parseLocal(CONFIG.trip.end);
+  var d = dayDiff(s, t);
+  var el = $('dday');
+  if (d > 0) el.textContent = 'D-' + d;
+  else if (d === 0) el.textContent = 'D-DAY';
+  else if (dayDiff(e, t) >= 0) el.textContent = '여행 중';
+  else el.textContent = '다녀왔어요';
+  $('tripsub').textContent = CONFIG.trip.sub;
+  document.querySelector('.trip-label').textContent = CONFIG.trip.label;
+}
+
+/* ── 오늘의 루틴 ── */
+function renderRoutines(t) {
+  var box = $('routines');
+  if (!box) return;
+  var html = '';
+  var nextSet = false;
+  for (var i = 0; i < CONFIG.routines.length; i++) {
+    var r = CONFIG.routines[i];
+    var hm = r.time.split(':');
+    var rt = new Date(t.getFullYear(), t.getMonth(), t.getDate(), +hm[0], +hm[1], 0, 0);
+    var diffMin = Math.floor((rt - t) / 60000);
+    var cls = '', state = '';
+    if (diffMin < -1) { cls = 'done'; state = '완료 ✓'; }
+    else if (diffMin <= 0) { cls = 'next'; state = '지금 시작!'; }
+    else if (!nextSet) {
+      nextSet = true; cls = 'next';
+      if (diffMin < 60) state = diffMin + '분 후';
+      else state = Math.floor(diffMin / 60) + '시간 ' + (diffMin % 60) + '분 후';
+    } else {
+      if (diffMin < 60) state = diffMin + '분 후';
+      else state = Math.floor(diffMin / 60) + '시간 ' + (diffMin % 60) + '분 후';
+    }
+    html += '<div class="rt-item ' + cls + '">' +
+      '<div class="rt-time">' + r.time + '</div>' +
+      '<div class="rt-body"><div class="rt-label">' + esc(r.label) + '</div>' +
+      '<div class="rt-sub">' + esc(r.sub || '') + '</div></div>' +
+      '<div class="rt-state">' + state + '</div></div>';
+  }
+  box.innerHTML = html;
+}
+
+/* ── 다가오는 일정 ── */
+function renderEvents(t) {
+  var box = $('events');
+  var items = [];
+  for (var i = 0; i < CONFIG.events.length; i++) {
+    var ev = CONFIG.events[i];
+    var d = parseLocal(ev.at);
+    if (d.getTime() >= t.getTime()) items.push({ d: d, label: ev.label });
+  }
+  items.sort(function (a, b) { return a.d - b.d; });
+  items = items.slice(0, 4);
+
+  if (!items.length) {
+    box.innerHTML = '<li><div class="empty">예정된 일정이 없어요</div></li>';
+    return;
+  }
+  var html = '';
+  for (var j = 0; j < items.length; j++) {
+    var it = items[j];
+    var dd = dayDiff(it.d, t);
+    var ddText = dd === 0 ? '오늘' : dd === 1 ? '내일' : dd === 2 ? '모레' : 'D-' + dd;
+    var when = (it.d.getMonth() + 1) + '/' + it.d.getDate() + ' ' + DAYS[it.d.getDay()] + ' ' + pad2(it.d.getHours()) + ':' + pad2(it.d.getMinutes());
+    html += '<li><div class="ev-when">' + when + '</div>' +
+      '<div class="ev-label">' + esc(it.label) + '</div>' +
+      '<div class="ev-dd">' + ddText + '</div></li>';
+  }
+  box.innerHTML = html;
+}
+
+/* ── 가족 일정 ── */
+function renderFamily() {
+  var box = $('family');
+  if (!CONFIG.family || !CONFIG.family.length) {
+    box.innerHTML = '<div class="empty">아직 적어 둔 가족 일정이 없어요</div>' +
+      '<div class="fam-note">구글 캘린더를 연결하면 생일·병원·학교 일정이<br>여기에 자동으로 채워져요.</div>';
+    return;
+  }
+  var html = '';
+  for (var i = 0; i < CONFIG.family.length; i++) {
+    var f = CONFIG.family[i];
+    var d = parseLocal(f.at);
+    var when = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DAYS[d.getDay()] + '요일';
+    html += '<div class="fam-item"><div class="fam-when">' + when + '</div><div class="fam-text">' + esc(f.text) + '</div></div>';
+  }
+  box.innerHTML = html;
+}
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+/* ── 날씨 ── */
+function wInfo(code) {
+  if (code === 0) return ['맑음', '☀️'];
+  if (code === 1) return ['대체로 맑음', '🌤️'];
+  if (code === 2) return ['구름 조금', '⛅'];
+  if (code === 3) return ['흐림', '☁️'];
+  if (code === 45 || code === 48) return ['안개', '🌫️'];
+  if (code >= 51 && code <= 55) return ['이슬비', '🌦️'];
+  if (code === 56 || code === 57) return ['어는 이슬비', '🌧️'];
+  if (code === 61) return ['약한 비', '🌧️'];
+  if (code === 63) return ['비', '🌧️'];
+  if (code === 65) return ['강한 비', '🌧️'];
+  if (code === 66 || code === 67) return ['어는 비', '🌧️'];
+  if (code === 71) return ['약한 눈', '🌨️'];
+  if (code === 73) return ['눈', '🌨️'];
+  if (code === 75) return ['많은 눈', '❄️'];
+  if (code === 77) return ['싸락눈', '❄️'];
+  if (code >= 80 && code <= 82) return ['소나기', '🌦️'];
+  if (code === 85 || code === 86) return ['눈 소나기', '🌨️'];
+  if (code >= 95) return ['천둥번개', '⛈️'];
+  return ['날씨', '🌥️'];
+}
+
+function fetchWeather() {
+  var lat = CONFIG.location.lat, lon = CONFIG.location.lon;
+  var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
+    '&current=temperature_2m,apparent_temperature,weather_code' +
+    '&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code' +
+    '&timezone=Asia%2FSeoul&forecast_days=1';
+  fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+    if (!d || !d.current) throw new Error('no data');
+    var c = d.current, dy = d.daily;
+    var info = wInfo(c.weather_code);
+    $('w-icon').textContent = info[1];
+    $('w-temp').textContent = Math.round(c.temperature_2m);
+    $('w-desc').textContent = info[0];
+    $('w-feel').textContent = '체감 ' + Math.round(c.apparent_temperature) + '°';
+    $('w-max').textContent = Math.round(dy.temperature_2m_max[0]);
+    $('w-min').textContent = Math.round(dy.temperature_2m_min[0]);
+    $('w-pop').textContent = (dy.precipitation_probability_max[0] == null ? '-' : dy.precipitation_probability_max[0]);
+    stampUpdate();
+  }).catch(function () {
+    $('w-desc').textContent = '날씨를 불러오지 못했어요';
+    $('w-feel').textContent = '잠시 후 자동으로 다시 시도해요';
+  });
+}
+
+function pmGrade(v, is25) {
+  if (v == null) return { label: '--', cls: '' };
+  var g;
+  if (is25) g = v <= 15 ? '좋음' : v <= 35 ? '보통' : v <= 75 ? '나쁨' : '매우나쁨';
+  else      g = v <= 30 ? '좋음' : v <= 80 ? '보통' : v <= 150 ? '나쁨' : '매우나쁨';
+  var cls = g === '좋음' ? 'good' : g === '보통' ? 'soso' : g === '나쁨' ? 'bad' : 'verybad';
+  return { label: g, cls: cls };
+}
+
+function fetchAir() {
+  var lat = CONFIG.location.lat, lon = CONFIG.location.lon;
+  var url = 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + lat + '&longitude=' + lon +
+    '&current=pm10,pm2_5&timezone=Asia%2FSeoul';
+  fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+    if (!d || !d.current) throw new Error('no data');
+    var p10 = d.current.pm10, p25 = d.current.pm2_5;
+    var g10 = pmGrade(p10, false), g25 = pmGrade(p25, true);
+    var e10 = $('pm10'), e25 = $('pm25');
+    e10.innerHTML = (p10 == null ? '--' : Math.round(p10) + ' <small>' + g10.label + '</small>');
+    e25.innerHTML = (p25 == null ? '--' : Math.round(p25) + ' <small>' + g25.label + '</small>');
+    e10.className = g10.cls; e25.className = g25.cls;
+  }).catch(function () {
+    $('pm10').textContent = '--'; $('pm25').textContent = '--';
+  });
+}
+
+function stampUpdate() {
+  var t = new Date();
+  $('updated').textContent = '업데이트 ' + pad2(t.getHours()) + ':' + pad2(t.getMinutes());
+}
+
+/* ── 시작 ── */
+tick();
+setInterval(tick, 1000);
+renderEvents(new Date());
+renderFamily();
+fetchWeather();
+fetchAir();
+setInterval(fetchWeather, 10 * 60 * 1000);
+setInterval(fetchAir, 30 * 60 * 1000);
+setInterval(function () { renderEvents(new Date()); }, 30 * 1000);
+</script>
+</body>
+</html>
